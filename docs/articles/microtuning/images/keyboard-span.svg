@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">How many keys one octave of a scale uses</title>
+  <desc id="desc">In twelve-tone equal temperament, twelve keys cover one octave. In twenty-four-tone equal temperament, twenty-four keys cover one octave. In Partch's forty-three-tone scale, forty-three keys cover one octave.</desc>
+  <rect width="960" height="360" rx="16" fill="#f6f3ee"/>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" fill="#1e2832">
+    <text x="36" y="40" font-size="18" font-weight="650">Keys per octave, once the scale is mapped straight across</text>
+    <text x="36" y="64" font-size="13" fill="#5c6770">A linear keyboard map gives each next key the next scale degree.</text>
+
+    <text x="36" y="110" font-size="14" font-weight="650">12-tone equal</text>
+    <text x="220" y="110" font-size="13" fill="#3d4a57">12 keys = 1 octave</text>
+    <rect x="36" y="124" width="288" height="28" rx="4" fill="#3d5a80"/>
+    <text x="180" y="143" font-size="12" text-anchor="middle" fill="#fff">C to B, then the octave</text>
+
+    <text x="36" y="190" font-size="14" font-weight="650">24-tone equal</text>
+    <text x="220" y="190" font-size="13" fill="#3d4a57">24 keys = 1 octave, steps of 50 cents</text>
+    <rect x="36" y="204" width="576" height="28" rx="4" fill="#9a4e32"/>
+    <text x="324" y="223" font-size="12" text-anchor="middle" fill="#fff">two conventional keyboard octaves</text>
+
+    <text x="36" y="270" font-size="14" font-weight="650">Partch 43</text>
+    <text x="180" y="270" font-size="13" fill="#3d4a57">43 keys = 1 octave of the scale</text>
+    <rect x="36" y="284" width="860" height="28" rx="4" fill="#6e8e62"/>
+    <text x="466" y="303" font-size="12" text-anchor="middle" fill="#fff">a 61-key board covers about one and a half octaves of this scale</text>
+  </g>
+</svg>
