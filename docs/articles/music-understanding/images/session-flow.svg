@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Music Understanding session</title>
+  <desc id="desc">An asset or a buffer sequence goes into one MusicUnderstandingSession. analyze runs once and returns a SessionResult. Another analysis needs a new session.</desc>
+  <rect width="960" height="420" rx="16" fill="#f6f3ee"/>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" fill="#1e2832">
+    <text x="40" y="48" font-size="22" font-weight="650">One session, one analyze call</text>
+
+    <rect x="32" y="80" width="250" height="150" rx="12" fill="#fff" stroke="#e2ddd4"/>
+    <text x="48" y="112" font-size="16" font-weight="650" fill="#3d5a80">Audio in</text>
+    <text x="48" y="142" font-size="14">AVAsset, with precise timing</text>
+    <text x="48" y="166" font-size="14">or an async sequence of</text>
+    <text x="48" y="190" font-size="14">AVReadOnlyAudioPCMBuffer</text>
+
+    <path d="M290 155 H330" stroke="#3d5a80" stroke-width="2" fill="none"/>
+    <path d="M322 148 L334 155 L322 162" fill="#3d5a80"/>
+
+    <rect x="340" y="80" width="270" height="150" rx="12" fill="#fff" stroke="#e2ddd4"/>
+    <text x="356" y="112" font-size="16" font-weight="650" fill="#3d5a80">MusicUnderstandingSession</text>
+    <text x="356" y="142" font-size="14">analyze() runs every type</text>
+    <text x="356" y="166" font-size="14">analyze(for:) runs a set</text>
+    <text x="356" y="190" font-size="14">Either call, once per session</text>
+
+    <path d="M618 155 H658" stroke="#3d5a80" stroke-width="2" fill="none"/>
+    <path d="M650 148 L662 155 L650 162" fill="#3d5a80"/>
+
+    <rect x="668" y="80" width="260" height="150" rx="12" fill="#fff" stroke="#e2ddd4"/>
+    <text x="684" y="112" font-size="16" font-weight="650" fill="#3d5a80">SessionResult</text>
+    <text x="684" y="142" font-size="14">Six optional fields</text>
+    <text x="684" y="166" font-size="14">Unrequested fields are nil</text>
+    <text x="684" y="190" font-size="14">Codable, so it can be saved</text>
+
+    <rect x="32" y="260" width="896" height="124" rx="12" fill="#fff" stroke="#e2ddd4"/>
+    <text x="48" y="292" font-size="16" font-weight="650" fill="#3d5a80">The six fields</text>
+    <text x="48" y="322" font-size="14">key · rhythm · structure · pace · instrumentActivity · loudness</text>
+    <text x="48" y="352" font-size="14">Loudness can also stream from loudnessResults while analysis runs.</text>
+  </g>
+</svg>

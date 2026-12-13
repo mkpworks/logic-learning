@@ -1,7 +1,9 @@
 """Build navigation, the home page, and topic and tag pages from article front matter.
 
 Articles are Markdown files under docs/articles/. Adding one does not require
-editing mkdocs.yml. Generated pages live only in memory for the build.
+editing mkdocs.yml. Optional course and lesson front matter adds an ordered
+nav section and keeps previous/next inside that course. Generated pages live
+only in memory for the build.
 """
 
 from __future__ import annotations
@@ -37,7 +39,7 @@ CAPTION = re.compile(r"^\*(.+)\*$")
 
 
 class Article:
-    def __init__(self, src_uri, title, description, category, tags, date, updated):
+    def __init__(self, src_uri, title, description, category, tags, date, updated, course, lesson):
         self.src_uri = src_uri
         self.title = title
         self.description = description
@@ -45,6 +47,8 @@ class Article:
         self.tags = tags
         self.date = date
         self.updated = updated
+        self.course = course
+        self.lesson = lesson
 
 
 def on_config(config):
@@ -121,8 +125,13 @@ def on_config(config):
 def on_files(files, config):
     articles = _load_articles(files, config)
     _validate_slugs(articles)
+    _validate_lessons(articles)
     catalog = _catalog(articles)
     config.extra["_catalog"] = catalog
+    for file in files:
+        article = catalog["by_src"].get(file.src_uri)
+        if article and article.course:
+            file.inclusion = InclusionLevel.INCLUDED
 
     for src_uri, content in _generated_pages(catalog, config.extra["branding"]).items():
         # Tag pages are linked from articles. They are not part of the primary nav.
@@ -158,6 +167,7 @@ def _load_articles(files, config):
         _validate_meta(meta, file.src_uri)
         _validate_sources(body, file.src_uri)
         _validate_images(body, file.src_uri, docs_dir)
+        course, lesson = _course_fields(meta, file.src_uri)
         articles.append(
             Article(
                 src_uri=file.src_uri,
@@ -167,6 +177,8 @@ def _load_articles(files, config):
                 tags=[str(tag).strip() for tag in meta["tags"]],
                 date=_as_date(meta["date"], "date", file.src_uri),
                 updated=_as_date(meta["updated"], "updated", file.src_uri),
+                course=course,
+                lesson=lesson,
             )
         )
     return articles
@@ -202,6 +214,18 @@ def _validate_meta(meta, src_uri):
     for tag in meta["tags"]:
         if not isinstance(tag, str) or not tag.strip():
             raise PluginError(f"{src_uri}: every tag must be text.")
+
+
+def _course_fields(meta, src_uri):
+    course = meta.get("course")
+    lesson = meta.get("lesson")
+    if course is None and lesson is None:
+        return None, None
+    if not isinstance(course, str) or not course.strip():
+        raise PluginError(f"{src_uri}: course must be text when lesson is set.")
+    if isinstance(lesson, bool) or not isinstance(lesson, int) or lesson < 0:
+        raise PluginError(f"{src_uri}: lesson must be a whole number starting at 0.")
+    return course.strip(), lesson
 
 
 def _as_date(value, field, src_uri):
@@ -285,6 +309,21 @@ def _next_content_line(lines, start):
     return ""
 
 
+def _validate_lessons(articles):
+    seen = {}
+    for article in articles:
+        if article.course is None:
+            continue
+        key = (article.course, article.lesson)
+        previous = seen.get(key)
+        if previous:
+            raise PluginError(
+                f"{article.src_uri}: lesson {article.lesson} is already used by "
+                f"{previous} in course {article.course!r}."
+            )
+        seen[key] = article.src_uri
+
+
 def _validate_slugs(articles):
     owners = {}
     for article in articles:
@@ -319,6 +358,22 @@ def _catalog(articles):
         categories.setdefault(article.category, []).append(article)
         for tag in article.tags:
             tags.setdefault(tag, []).append(article)
+    for grouped in categories.values():
+        if any(article.lesson is not None for article in grouped):
+            grouped.sort(
+                key=lambda article: (
+                    article.lesson is None,
+                    article.lesson if article.lesson is not None else 0,
+                    article.title.lower(),
+                )
+            )
+    courses = {}
+    for article in articles:
+        if article.course is None:
+            continue
+        courses.setdefault(article.course, []).append(article)
+    for lessons in courses.values():
+        lessons.sort(key=lambda article: article.lesson)
     return {
         "articles": articles,
         "by_src": {article.src_uri: article for article in articles},
@@ -326,6 +381,7 @@ def _catalog(articles):
         "by_date": by_date,
         "categories": dict(sorted(categories.items(), key=lambda item: item[0].lower())),
         "tags": dict(sorted(tags.items(), key=lambda item: item[0].lower())),
+        "courses": dict(sorted(courses.items(), key=lambda item: item[0].lower())),
     }
 
 
@@ -494,14 +550,21 @@ def _navigation(catalog, branding):
     topics = [{"Topics": "topics/index.md"}]
     for category in catalog["categories"]:
         topics.append({category: f"topics/{_slugify(category)}.md"})
-    return [
+    nav = [
         {"Home": "index.md"},
         {"All Articles": "all-articles.md"},
         {"Topics": topics},
-        {"Search": "search.md"},
-        {"Add a Curiosity": branding["curiosity_url"]},
-        {"GitHub Project": branding["project_href"]},
     ]
+    for course, lessons in catalog["courses"].items():
+        nav.append({course: [{lesson.title: lesson.src_uri} for lesson in lessons]})
+    nav.extend(
+        [
+            {"Search": "search.md"},
+            {"Add a Curiosity": branding["curiosity_url"]},
+            {"GitHub Project": branding["project_href"]},
+        ]
+    )
+    return nav
 
 
 def _article_header(article, catalog):
@@ -524,7 +587,10 @@ def _article_header(article, catalog):
 
 
 def _article_footer(article, catalog):
-    ordered = catalog["by_date"]
+    if article.course is not None:
+        ordered = catalog["courses"][article.course]
+    else:
+        ordered = [item for item in catalog["by_date"] if item.course is None]
     index = ordered.index(article)
     links = []
     if index > 0:
