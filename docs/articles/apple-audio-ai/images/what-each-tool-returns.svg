@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Four tools, four kinds of result</title>
+  <desc id="desc">The same recording can yield musical measurements, sound labels, a fingerprint match, or a feature vector. Each result comes from a different Apple framework.</desc>
+  <rect width="960" height="520" rx="16" fill="#f6f3ee"/>
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <text x="40" y="48" font-size="22" font-weight="650" fill="#1e2832">One recording, four different results</text>
+    <text x="40" y="74" font-size="14" fill="#5c6770">These frameworks do not answer the same question.</text>
+
+    <rect x="32" y="104" width="214" height="376" rx="12" fill="#fff" stroke="#e2ddd4"/>
+    <rect x="258" y="104" width="214" height="376" rx="12" fill="#fff" stroke="#e2ddd4"/>
+    <rect x="484" y="104" width="214" height="376" rx="12" fill="#fff" stroke="#e2ddd4"/>
+    <rect x="710" y="104" width="218" height="376" rx="12" fill="#fff" stroke="#e2ddd4"/>
+
+    <text x="48" y="140" font-size="15" font-weight="650" fill="#3d5a80">Music Understanding</text>
+    <text x="48" y="164" font-size="13" fill="#5c6770">Musical measurements</text>
+    <g font-size="14" fill="#1e2832">
+      <text x="48" y="204">Key and mode over time</text>
+      <text x="48" y="230">Beat and bar times</text>
+      <text x="48" y="256">Tempo, if known</text>
+      <text x="48" y="282">Sections, segments, phrases</text>
+      <text x="48" y="308">Pace, as events per minute</text>
+      <text x="48" y="334">Vocal, drum, bass, other</text>
+      <text x="48" y="360">Loudness and peak</text>
+    </g>
+    <text x="48" y="440" font-size="13" fill="#3d4a57">Times, not the word "chorus".</text>
+
+    <text x="274" y="140" font-size="15" font-weight="650" fill="#3d5a80">Sound Analysis</text>
+    <text x="274" y="164" font-size="13" fill="#5c6770">Labels and confidences</text>
+    <g font-size="14" fill="#1e2832">
+      <text x="274" y="204">Built-in model: 300+ sounds</text>
+      <text x="274" y="230">Or your Core ML model</text>
+      <text x="274" y="256">A time range per window</text>
+      <text x="274" y="282">Read knownClassifications</text>
+      <text x="274" y="308">for the actual labels</text>
+    </g>
+    <text x="274" y="440" font-size="13" fill="#3d4a57">Inspect the label list.</text>
+
+    <text x="500" y="140" font-size="15" font-weight="650" fill="#3d5a80">ShazamKit</text>
+    <text x="500" y="164" font-size="13" fill="#5c6770">Same recording, or catalog</text>
+    <g font-size="14" fill="#1e2832">
+      <text x="500" y="204">Signature of the audio</text>
+      <text x="500" y="230">Match to Shazam's catalog</text>
+      <text x="500" y="256">or your custom catalog</text>
+      <text x="500" y="282">Offset into the reference</text>
+      <text x="500" y="308">Metadata you attached</text>
+    </g>
+    <text x="500" y="440" font-size="13" fill="#3d4a57">A new take will not match.</text>
+
+    <text x="726" y="140" font-size="15" font-weight="650" fill="#3d5a80">AudioFeaturePrint</text>
+    <text x="726" y="164" font-size="13" fill="#5c6770">Numbers, not a score</text>
+    <g font-size="14" fill="#1e2832">
+      <text x="726" y="204">Windowed feature sequence</text>
+      <text x="726" y="230">from audio buffers</text>
+      <text x="726" y="256">You write the comparison</text>
+      <text x="726" y="282">Often the front of a</text>
+      <text x="726" y="308">Create ML classifier</text>
+    </g>
+    <text x="726" y="440" font-size="13" fill="#3d4a57">No similarity score.</text>
+  </g>
+</svg>

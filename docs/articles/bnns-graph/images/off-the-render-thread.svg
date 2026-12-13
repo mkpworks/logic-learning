@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+  <title id="title">Render thread and background analysis</title>
+  <desc id="desc">The Audio Unit render callback may run a preallocated BNNS Graph execute. File analysis, speech, and language models stay on background work.</desc>
+  <rect width="960" height="440" rx="16" fill="#f6f3ee"/>
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <text x="40" y="48" font-size="22" font-weight="650" fill="#1e2832">Two places work is allowed to run</text>
+
+    <rect x="32" y="76" width="896" height="150" rx="12" fill="#fff" stroke="#c45c26"/>
+    <text x="48" y="108" font-size="16" font-weight="650" fill="#c45c26">Render callback</text>
+    <text x="48" y="138" font-size="14" fill="#1e2832">No allocation, locks, file I/O, or Swift and Objective-C runtime calls.</text>
+    <text x="48" y="164" font-size="14" fill="#1e2832">BNNS Graph can execute here after you compile the graph, allocate a</text>
+    <text x="48" y="190" font-size="14" fill="#1e2832">page-aligned workspace, and restrict execution to one thread.</text>
+
+    <rect x="32" y="246" width="896" height="158" rx="12" fill="#fff" stroke="#3d5a80"/>
+    <text x="48" y="278" font-size="16" font-weight="650" fill="#3d5a80">Background work, then hand a result to the interface</text>
+    <text x="48" y="308" font-size="14" fill="#1e2832">Music Understanding, Sound Analysis, ShazamKit, SpeechAnalyzer,</text>
+    <text x="48" y="334" font-size="14" fill="#1e2832">Foundation Models, and Core ML or Core AI file inference.</text>
+    <text x="48" y="368" font-size="14" fill="#1e2832">Copy or record the audio first. Do not start these calls from the callback.</text>
+  </g>
+</svg>
