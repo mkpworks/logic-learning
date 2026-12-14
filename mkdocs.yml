@@ -79,6 +79,7 @@ extra:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/contrast.css
 
 extra_javascript:
   - javascripts/site.js
